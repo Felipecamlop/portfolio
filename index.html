@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Digital Artist</title>
+    
+    <!-- Importando o Tailwind CSS para o visual do site (Minimalista e Moderno) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importando a fonte 'Inter' do Google Fonts (Fonte profissional e limpa) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configurações base do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Paleta de cores minimalista (tons de cinza/preto)
+                        'app-bg': '#0a0a0a',
+                        'app-card': '#171717',
+                        'app-text': '#d4d4d4',
+                        'app-title': '#ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos adicionais para esconder a barra de rolagem mas manter a funcionalidade */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Classe para esconder elementos (usada no JavaScript para trocar de tela) */
+        .hidden-view {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-app-bg text-app-text font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- CABEÇALHO DO SITE (Agora Centralizado) -->
+    <header class="w-full max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col items-center justify-center text-center gap-6">
+        <div class="flex flex-col items-center">
+            <!-- AQUI VOCÊ MUDA O SEU NOME OU NOME DO SEU ESTÚDIO -->
+            <h1 class="text-3xl md:text-5xl font-bold text-app-title tracking-tight">CryptArt</h1>
+            <!-- AQUI VOCÊ MUDA A SUA PROFISSÃO/TÍTULO -->
+            <p class="text-sm md:text-lg mt-3 text-neutral-400">Digital Artist & Web3 Creator</p>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL DO SITE (Onde o conteúdo aparece) -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-6 pb-24">
+        
+        <!-- ========================================== -->
+        <!-- TELA 1: PÁGINA INICIAL (HOME)              -->
+        <!-- ========================================== -->
+        <div id="view-home">
+            
+            <!-- MENU DE CATEGORIAS (Agora totalmente centralizado) -->
+            <!-- A lista de categorias é gerada automaticamente pelo JavaScript abaixo -->
+            <div class="mb-14">
+                <div id="category-menu" class="flex flex-wrap gap-3 justify-center items-center">
+                    <!-- Os botões de categoria aparecerão aqui -->
+                </div>
+            </div>
+
+            <!-- GRADE DE PROJETOS (THUMBNAILS) -->
+            <!-- Esta grade também é preenchida automaticamente pelo JavaScript -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Os projetos aparecerão aqui -->
+            </div>
+            
+            <!-- Mensagem caso não tenha projeto na categoria selecionada -->
+            <div id="empty-state" class="hidden text-center py-20 text-neutral-500">
+                No collections found in this category.
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TELA 2: PÁGINA DO PROJETO DETALHADO        -->
+        <!-- ========================================== -->
+        <div id="view-project" class="hidden-view">
+            
+            <!-- BOTÃO PARA VOLTAR PARA A HOME (Centralizado) -->
+            <button onclick="voltarParaHome()" class="mx-auto group flex items-center justify-center gap-2 text-neutral-400 hover:text-white transition-colors mb-10 text-sm font-medium">
+                <!-- Ícone de Seta -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover:-translate-x-1 transition-transform">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Collections
+            </button>
+
+            <!-- INFORMAÇÕES DO PROJETO (Centralizadas) -->
+            <div class="max-w-3xl mb-14 mx-auto text-center flex flex-col items-center">
+                <h2 id="project-title" class="text-3xl md:text-5xl font-bold text-app-title mb-6 leading-tight">Collection Title</h2>
+                <div id="project-category" class="inline-block px-4 py-1.5 rounded-full border border-neutral-800 text-xs text-neutral-400 mb-6">
+                    Category
+                </div>
+                <p id="project-description" class="text-base md:text-lg text-neutral-400 leading-relaxed text-center">
+                    Collection description goes here.
+                </p>
+            </div>
+
+            <!-- GALERIA DE IMAGENS DO PROJETO -->
+            <div id="project-gallery" class="flex flex-col gap-8 md:gap-12 items-center">
+                <!-- As imagens do projeto aparecerão aqui -->
+            </div>
+        </div>
+
+    </main>
+                <!-- BOTÃO PARA VOLTAR PARA A HOME (Centralizado) -->
+                            <button onclick="voltarParaHome()" class="mx-auto group flex items-center justify-center gap-2 text-neutral-400 hover:text-white transition-colors mb-10 text-sm font-medium">
+                                <!-- Ícone de Seta -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover:-translate-x-1 transition-transform">
+                                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                                    <polyline points="12 19 5 12 12 5"></polyline>
+                                </svg>
+                                Back to Collections
+                            </button>
+    <!-- RODAPÉ (FOOTER) (Totalmente Centralizado) -->
+    <footer class="w-full border-t border-neutral-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col items-center justify-center gap-6">
+            
+            <!-- ÍCONES SOCIAIS / CONTATO -->
+            <div class="flex items-center justify-center gap-6">
+                
+                <!-- ÍCONE DO EMAIL -->
+                <!-- AQUI VOCÊ MUDA O SEU EMAIL DENTRO DO "mailto:" -->
+                <a href="mailto:professionalemail@example.com" target="_blank" class="text-neutral-500 hover:text-white transition-colors" aria-label="Send Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+
+                <!-- ÍCONE DO X / TWITTER -->
+                <!-- AQUI VOCÊ MUDA O LINK DO SEU TWITTER NO "href" -->
+                <a href="https://twitter.com/yourprofile" target="_blank" class="text-neutral-500 hover:text-white transition-colors" aria-label="X / Twitter">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <p class="text-xs text-neutral-600 text-center">© <span id="current-year"></span> Artist: Felipe Lopes.</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DO SITE (JAVASCRIPT) -->
+    <script>
+        // Define o ano atual no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // =========================================================================
+        // 1. DADOS DOS PROJETOS (AQUI É ONDE VOCÊ ADICIONA SUAS ARTES)
+        // =========================================================================
+        // Para adicionar um novo projeto, copie um bloco que começa com { e termina com },
+        // e cole abaixo, alterando os dados.
+        
+        const projetosData = [
+            {
+                id: 1, // Cada projeto precisa ter um ID único (numero)
+                titulo: "Asterix Collection",
+                categoria: "Collections",
+                // Imagem de capa (thumbnail)
+                thumbnail: "https://pbs.twimg.com/media/Gjq2-p1bgAA9NOm?format=jpg&name=large",
+                descricao: "Asterix Collection is a Web3 project built on the Ethereum blockchain, combining digital art and technology to create an ecosystem centered around NFTs and digital identity. The project explores a hybrid token model that connects fungible tokens and NFTs, enabling new forms of ownership and interaction within the crypto space. I worked as the main artist on the project, creating most of the collection’s artwork and visual assets.",
+                link: "https://x.com/asterixlabs",
+                // Galeria de imagens (adicione quantas URLs quiser dentro dos colchetes)
+                imagens: [
+                    "https://pbs.twimg.com/media/Gjq2-p1bgAA9NOm?format=jpg&name=large", //Asterix Lua
+                    "https://pbs.twimg.com/media/GHkJYFSboAAyITu?format=jpg&name=4096x4096", //Asterix Lab
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreiacvspuco6l67pk2sjs34qcs6h3kkpou3vdcgq3qjwmlubrkmwa5e@jpeg", //Collection Axterix
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreihecdm5a5r2o3uhmlerhxmswn4mainxymwdvzlcd4cgv6r3lty6ia@jpeg",
+                    "https://pbs.twimg.com/media/GHwRfO1boAAoG-c?format=jpg&name=large",
+                    "https://pbs.twimg.com/media/GJpZPtVXYAAoL-K?format=jpg&name=large",
+                    "https://pbs.twimg.com/media/GOmL4uiaMAA__Le?format=jpg&name=large",
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreicusmpal625jjulued42tc5jnaehmnpc3yrde3awbyhqrjwjbpvci@jpeg"
+                ]
+            },
+            {
+                id: 2,
+                titulo: "Moto Collection",
+                categoria: "Collections",
+                thumbnail: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreidmtv3sqgmj3adtdozj3snqj5gjkhcp73a4wiahokxmwvyswzjsoi",
+                descricao: "Character study for a blockchain RPG game. Focused on modular equipment that could be traded as independent NFTs in the marketplace.",
+                imagens: [
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreibcokk3dlu634excgtf6wi3qqgu4a3jqhh53p66p3tmk7t3d7g5ky",
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreifcskxaond4pe7v5nx67xc6tmce7zirp6ei36axwgqhbwjuhrsx2y", //Traits Moto
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreiaanauxusghiti2b4lt54k7jtqtustnrvlrxf2qpcb2aixbdigv7u", //Figurinha Moto
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreicfzc2femm64uopt5tqys3jkko7nd2mlgc74peatvg2ble2lyn7wm",
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreihz6xj4prn5l6ng33xg4iugnzibo37s3kse6tfctt3232af3oqexy"
+                    
+                ]
+            },
+            {
+                id: 3,
+                titulo: "Art Collection",
+                categoria: "Collection",
+                thumbnail: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreifq33zuegxid3pfh76lvf4ttfwdxnspeeiwyxhgzkgvynwrquem4e",
+                descricao: "Artworks from a collection I created. There were several promotional artworks and 100 PFPs.",
+                imagens: [
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreibcreeol4xcykfcmsjotxlxgok5jepzdm4kltftfjwtkd2az5btza",
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreibk6oxtxkvefvingmthgp4zysnjm3337pzhrodw6vb7ty5i2wecsy"
+                ]
+            },
+            {
+                id: 4,
+                titulo: "Sup Collection",
+                categoria: "Illustrations",
+                thumbnail: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreihm4liygloktrl55noeicqkfgdarvzkam5holzhrzpjmhimo5y3fq",
+                descricao: "MArtworks from a collection I created.",
+                imagens: [
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreif54e6rcpm7ztsjune47h53u7o45eor35o3j7ufzisztf54fkcakm"
+                ]
+            },
+            {
+                id: 5,
+                titulo: "Capi Collection",
+                categoria: "Collection",
+                thumbnail: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreigckcgtnm3zlmtmjh36g4d4xtsvtq4vy4spo34o2hosbield5pk2e",
+                descricao: "Header art commissioned for the official profile of a Decentralized Autonomous Organization focused on generative art.",
+                imagens: [
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreidk3fztv4zdynbpc75gygnm7dmwj3i2ucijxnfisylc6unkmuvfxa"
+                ]
+            },
+            {
+                id: 6,
+                titulo: "'Stonks Collection",
+                categoria: "Collection",
+                thumbnail: "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreigtmycmndzgchdiqrwe2k35kzpujgh2unzymyr5b64yims6goczmi",
+                descricao: "Promotional artworks created for Mok, a platform focused on market predictions and result tracking within the crypto and financial ecosystem.",
+                imagens: [
+                    "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:tej7fs7vpyn2t4r2onbzw2qn/bafkreieelbibg7z2raoes5crxn4wti4mk3h7qd2vdnlevjq5c4wbccpozq"
+                    
+                ]
+            },
+            {
+                id: 7,
+                titulo: "Storyboard Cinematics",
+                categoria: "Storyboard",
+                thumbnail: "https://placehold.co/600x400/171717/333333?text=Storyboard+Thumb",
+                descricao: "Sequence of frames developed for the launch trailer of an on-chain gaming platform.",
+                imagens: [
+                    "https://placehold.co/1200x1800/171717/333333?text=Storyboard+Page"
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. CONFIGURAÇÕES DAS CATEGORIAS
+        // =========================================================================
+        // A categoria "General" sempre aparecerá primeiro.
+        const categorias = ["General", "Illustrations", "Character Design", "Memes", "Stickers", "Storyboard", "Banners", "Collections"];
+        let categoriaAtual = "General"; // Categoria selecionada por padrão
+
+        // Elementos do HTML que o Javascript vai manipular
+        const viewHome = document.getElementById('view-home');
+        const viewProject = document.getElementById('view-project');
+        const gridElement = document.getElementById('projects-grid');
+        const categoryMenuElement = document.getElementById('category-menu');
+        const emptyStateElement = document.getElementById('empty-state');
+
+        // =========================================================================
+        // 3. FUNÇÕES DO SITE (Como o site funciona)
+        // =========================================================================
+
+        // Função para desenhar os botões de categoria na tela
+        function renderCategories() {
+            categoryMenuElement.innerHTML = ''; // Limpa os botões antigos
+
+            categorias.forEach(categoria => {
+                const btn = document.createElement('button');
+                btn.textContent = categoria;
+                
+                // Define as cores do botão (Ativo x Inativo)
+                if (categoria === categoriaAtual) {
+                    // Estilo para o botão selecionado (Branco)
+                    btn.className = "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-white text-black";
+                } else {
+                    // Estilo para os botões inativos (Cinza e Transparente)
+                    btn.className = "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-transparent text-neutral-400 border border-neutral-800 hover:text-white hover:border-neutral-600";
+                }
+
+                // O que acontece quando clica no botão:
+                btn.onclick = () => {
+                    categoriaAtual = categoria; // Atualiza a categoria selecionada
+                    renderCategories(); // Redesenha os botões para atualizar as cores
+                    renderProjects(); // Redesenha a galeria mostrando só os escolhidos
+                };
+
+                categoryMenuElement.appendChild(btn);
+            });
+        }
+
+        // Função para desenhar as miniaturas (thumbnails) na tela inicial
+        function renderProjects() {
+            gridElement.innerHTML = ''; // Limpa a grade atual
+            
+            // Filtra os projetos baseados na categoria selecionada
+            const projetosFiltrados = categoriaAtual === "General" 
+                ? projetosData 
+                : projetosData.filter(p => p.categoria === categoriaAtual);
+
+            // Se não tiver projeto nessa categoria, mostra mensagem
+            if (projetosFiltrados.length === 0) {
+                gridElement.classList.add('hidden');
+                emptyStateElement.classList.remove('hidden');
+                return;
+            } else {
+                gridElement.classList.remove('hidden');
+                emptyStateElement.classList.add('hidden');
+            }
+
+            // Cria o "card" de cada projeto filtrado
+            projetosFiltrados.forEach(projeto => {
+                const card = document.createElement('div');
+                // Estilos do card (animação de aumentar um pouquinho ao passar o mouse)
+                card.className = "group cursor-pointer flex flex-col gap-4 transition-transform duration-300 hover:-translate-y-1";
+                
+                // O que acontece quando clica na miniatura do projeto:
+                card.onclick = () => abrirProjeto(projeto.id);
+
+                // Monta o HTML dentro do card (agora com textos centralizados)
+                card.innerHTML = `
+                    <div class="w-full aspect-square overflow-hidden bg-app-card rounded-xl border border-neutral-900/50 relative">
+                        <!-- Imagem da miniatura -->
+                        <img src="${projeto.thumbnail}" alt="${projeto.titulo}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                        
+                        <!-- Overlay escuro que aparece no hover -->
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white text-sm font-medium tracking-wide">View Collection</span>
+                        </div>
+                    </div>
+                    <div class="text-center flex flex-col items-center">
+                        <h3 class="text-app-text font-medium text-base group-hover:text-white transition-colors">${projeto.titulo}</h3>
+                        <p class="text-neutral-500 text-sm mt-1">${projeto.categoria}</p>
+                    </div>
+                `;
+                
+                gridElement.appendChild(card);
+            });
+        }
+
+        // Função que é chamada quando você clica em um projeto para ver mais detalhes
+        function abrirProjeto(idProjeto) {
+            // Acha os dados do projeto clicado
+            const projeto = projetosData.find(p => p.id === idProjeto);
+            if (!projeto) return;
+
+            // Preenche os textos da página do projeto
+            document.getElementById('project-title').textContent = projeto.titulo;
+            document.getElementById('project-category').textContent = projeto.categoria;
+            document.getElementById('project-description').textContent = projeto.descricao;
+
+                           //===================================================================
+                            // Define a descrição normal que você já tem
+                const descElement = document.getElementById('project-description');
+                descElement.textContent = projeto.descricao;
+
+                // ACRESCENTA o link logo abaixo da descrição se ele existir
+                if (projeto.link) {
+                    descElement.innerHTML += `<br><br>Pagina do projeto: <a href="${projeto.link}" target="_blank" class="text-blue-400 underline hover:text-white transition-colors">${projeto.link}</a>`;
+                }
+                            //===================================================================
+            // Preenche as imagens do projeto
+            const galleryElement = document.getElementById('project-gallery');
+            galleryElement.innerHTML = ''; // Limpa as imagens antigas
+
+            projeto.imagens.forEach(imgUrl => {
+                const img = document.createElement('img');
+                img.src = imgUrl;
+                img.alt = `Collection art ${projeto.titulo}`;
+                img.className = "w-full max-w-5xl h-auto rounded-xl border border-neutral-900 shadow-lg";
+                img.loading = "lazy";
+                galleryElement.appendChild(img);
+            });
+
+            // Esconde a página inicial (Home) e Mostra a página do Projeto
+            viewHome.classList.add('hidden-view');
+            viewProject.classList.remove('hidden-view');
+            
+            // Faz a tela rolar para o topo suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Função do Botão "Voltar para Collections"
+        function voltarParaHome() {
+            // Esconde a página do Projeto e Mostra a página inicial (Home)
+            viewProject.classList.add('hidden-view');
+            viewHome.classList.remove('hidden-view');
+            
+            // Rola pro topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // INICIALIZAÇÃO DO SITE (Roda quando a página carrega)
+        // =========================================================================
+        renderCategories();
+        renderProjects();
+
+    </script>
+</body>
+</html>
